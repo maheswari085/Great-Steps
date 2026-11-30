@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Great Steps – Health, Mind, Family &amp; Career</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#home" class="brand"><img src="images/logo.svg" alt="" width="38" height="38"><span>Great Steps</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+  <nav id="mainNav" class="mainnav" aria-label="Main">
+    <!-- drop-down menus are built from js/content.js -->
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <img src="images/hero.svg" alt="Footsteps climbing colourful mountains toward the sunrise, passing heart, strength, food, yoga, hiking, family and study milestones">
+      <div class="hero-text">
+        <h1>Great Steps</h1>
+        <p>Small steps every day → a healthier heart, stronger body, calmer mind, happier family and a better career.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-pink" href="#tracker/checkin">✍️ Fill today's check-in</a>
+          <a class="btn btn-white" href="#tracker/weekly">🗒️ Weekly report</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="today-strip" id="todayStrip"></div>
+
+      <h2 class="section-title">🎯 My Daily Focus</h2>
+      <div class="goal-grid" id="goalGrid"></div>
+
+      <h2 class="section-title">🔎 Explore a Category</h2>
+      <div class="explorer card">
+        <label>Category
+          <select id="exCat"></select>
+        </label>
+        <label>Topic
+          <select id="exItem"></select>
+        </label>
+        <button class="btn btn-purple" id="exGo">View ➜</button>
+      </div>
+
+      <h2 class="section-title">🌈 All Categories</h2>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <p class="disclaimer">⚕️ Great Steps gives general wellness guidance, not medical advice. Check your LDL target, exercise plan and any diet change with your doctor, especially if you take cholesterol medication.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTENT VIEW (any category item) ============ -->
+  <section id="view-content" class="view" hidden>
+    <div class="page-banner" id="contentBanner"></div>
+    <div class="wrap">
+      <div class="subnav" id="contentSubnav"></div>
+      <article class="card content-body" id="contentBody"></article>
+    </div>
+  </section>
+
+  <!-- ============ DAILY CHECK-IN ============ -->
+  <section id="view-checkin" class="view" hidden>
+    <div class="page-banner" style="--c1:#ffbe0b;--c2:#fb5607"><span class="pb-emoji">✍️</span><div><h1>Daily Check-in</h1><p>Fill what you did today. You'll get your score, your gaps and how to improve.</p></div></div>
+    <div class="wrap">
+      <form id="checkinForm" class="checkin">
+        <div class="card form-head">
+          <label>Date <input type="date" id="f_date" required></label>
+          <span class="hint" id="existingHint"></span>
+        </div>
+
+        <div class="form-grid">
+          <fieldset class="card tint-pink">
+            <legend>❤️ Physical activity</legend>
+            <label>Cardio (minutes) <input type="number" min="0" max="600" id="f_cardio" placeholder="target 30"></label>
+            <label>Cardio type
+              <select id="f_cardioType"><option value="">—</option><option>Brisk walk</option><option>Cycling</option><option>Swimming</option><option>Dance</option><option>Hike</option><option>Other</option></select></label>
+            <label>Strength training (minutes) <input type="number" min="0" max="600" id="f_strength" placeholder="target 30"></label>
+            <label>Strength focus
+              <select id="f_strengthFocus"><option value="">—</option><option>A – Lower body</option><option>B – Upper body</option><option>C – Core &amp; mobility</option><option>Full body</option></select></label>
+          </fieldset>
+
+          <fieldset class="card tint-orange">
+            <legend>🥗 LDL-friendly diet</legend>
+            <label class="chk"><input type="checkbox" id="f_fiber"> 🌾 Soluble fibre (oats / beans / dal)</label>
+            <label class="chk"><input type="checkbox" id="f_fruitveg"> 🍎 5 fruit &amp; veg servings</label>
+            <label class="chk"><input type="checkbox" id="f_lowsatfat"> 🚫 Avoided fried / high saturated fat</label>
+            <label class="chk"><input type="checkbox" id="f_nuts"> 🥜 Nuts / seeds / omega-3 fish</label>
+            <label class="chk"><input type="checkbox" id="f_water"> 💧 8 glasses of water</label>
+          </fieldset>
+
+          <fieldset class="card tint-purple">
+            <legend>🧘 Mind &amp; hobbies</legend>
+            <label>Yoga (minutes) <input type="number" min="0" max="600" id="f_yoga" placeholder="target 20"></label>
+            <label>Hobby
+              <select id="f_hobbyType"><option value="">—</option><option>Hiking</option><option>Cooking</option><option>Both</option><option>Other</option></select></label>
+            <label>Hobby time (minutes) <input type="number" min="0" max="900" id="f_hobby" placeholder="target 30"></label>
+            <label>Mood today
+              <select id="f_mood"><option value="">—</option><option value="5">😄 Great</option><option value="4">🙂 Good</option><option value="3">😐 Okay</option><option value="2">😕 Low</option><option value="1">😞 Bad</option></select></label>
+          </fieldset>
+
+          <fieldset class="card tint-teal">
+            <legend>👨‍👩‍👧 Family &amp; 📚 Career</legend>
+            <label>Time with kids (hours) <input type="number" min="0" max="24" step="0.25" id="f_kids" placeholder="target 3"></label>
+            <label>Study (hours) <input type="number" min="0" max="24" step="0.25" id="f_study" placeholder="target 3"></label>
+            <label>What did you study? <input type="text" id="f_studyTopic" maxlength="120" placeholder="e.g. Excel course, chapter 4"></label>
+            <label>Notes <textarea id="f_notes" rows="2" maxlength="300" placeholder="How did the day go?"></textarea></label>
+          </fieldset>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-pink big">💾 Save &amp; see my score</button>
+          <button type="button" class="btn btn-white" id="btnClearForm">Clear form</button>
+        </div>
+      </form>
+
+      <div id="result" class="result" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section id="view-progress" class="view" hidden>
+    <div class="page-banner" style="--c1:#3a86ff;--c2:#8338ec"><span class="pb-emoji">📈</span><div><h1>My Progress</h1><p>Your last 14 days at a glance.</p></div></div>
+    <div class="wrap">
+      <div class="stats-row" id="progressStats"></div>
+      <div class="card"><h3>Daily score – last 14 days</h3><div id="progressChart" class="bar-chart"></div></div>
+      <div class="card"><h3>History</h3><div class="table-scroll"><table class="tbl" id="historyTable"></table></div></div>
+    </div>
+  </section>
+
+  <!-- ============ WEEKLY REPORT ============ -->
+  <section id="view-weekly" class="view" hidden>
+    <div class="page-banner" style="--c1:#06d6a0;--c2:#3a86ff"><span class="pb-emoji">🗒️</span><div><h1>Weekly Report</h1><p>Monday to Sunday. Opens automatically on Sunday from 5 PM.</p></div></div>
+    <div class="wrap">
+      <div class="card week-picker">
+        <button class="btn btn-white" id="wkPrev">◀ Previous week</button>
+        <strong id="wkLabel"></strong>
+        <button class="btn btn-white" id="wkNext">Next week ▶</button>
+        <button class="btn btn-purple" id="wkPrint">🖨️ Print / save PDF</button>
+      </div>
+      <div id="weeklyBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS / DATA ============ -->
+  <section id="view-settings" class="view" hidden>
+    <div class="page-banner" style="--c1:#8338ec;--c2:#ff006e"><span class="pb-emoji">⚙️</span><div><h1>Targets &amp; Data</h1><p>Change your daily targets and move data to the Excel tracker.</p></div></div>
+    <div class="wrap">
+      <div class="card">
+        <h3>🎯 Daily targets &amp; weights</h3>
+        <p class="hint">Weight = how much each goal counts in your daily %. Weights should add up to 100.</p>
+        <form id="targetsForm"><table class="tbl" id="targetsTable"></table>
+          <div class="form-actions"><button class="btn btn-pink" type="submit">Save targets</button><button class="btn btn-white" type="button" id="btnResetTargets">Reset to defaults</button><span id="weightSum" class="hint"></span></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>📗 Excel tracker</h3>
+        <ol>
+          <li>Click <b>Download for Excel (CSV)</b>. The file is named <code>GreatSteps_Data.csv</code>.</li>
+          <li>Every Sunday at 5 PM the weekly-report script copies new days from that file into <code>excel/GreatSteps_Tracker.xlsx</code> and writes your report. (You can also open the CSV and paste the rows into the <b>Daily Log</b> sheet yourself.)</li>
+        </ol>
+        <div class="form-actions">
+          <button class="btn btn-green" id="btnCsv">⬇️ Download for Excel (CSV)</button>
+          <button class="btn btn-white" id="btnBackup">💾 Backup (JSON)</button>
+          <label class="btn btn-white file-btn">📂 Restore backup<input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
+          <button class="btn btn-danger" id="btnWipe">🗑️ Delete all data</button>
+        </div>
+        <p class="hint" id="dataInfo"></p>
+      </div>
+      <div class="card">
+        <h3>🔔 Sunday 5 PM reminder</h3>
+        <p>When this page is open on Sunday after 5 PM, the weekly report opens by itself. Allow notifications to get a pop-up too.</p>
+        <button class="btn btn-purple" id="btnNotify">Allow notifications</button> <span class="hint" id="notifyState"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>👣 Great Steps — one step at a time. Data is saved only in this browser on this computer.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

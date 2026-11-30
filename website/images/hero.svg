@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A winding path of footsteps climbing colourful mountains toward a sunrise, passing heart, dumbbell, yoga, cooking, family and book stops, with a flag at the summit">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1c71"/>
+      <stop offset="0.45" stop-color="#d76d77"/>
+      <stop offset="0.8" stop-color="#ffaf7b"/>
+      <stop offset="1" stop-color="#ffd86f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7c2"/>
+      <stop offset="0.6" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#ff9f1c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e44ad"/><stop offset="1" stop-color="#5b2c83"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1abc9c"/><stop offset="1" stop-color="#117a65"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7bd389"/><stop offset="1" stop-color="#2e8b57"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+
+  <rect width="1400" height="620" fill="url(#sky)"/>
+  <!-- sun -->
+  <circle cx="1040" cy="250" r="190" fill="url(#sun)"/>
+  <circle cx="1040" cy="250" r="85" fill="#ffe66d"/>
+  <!-- birds -->
+  <g fill="none" stroke="#3a1c71" stroke-width="4" stroke-linecap="round">
+    <path d="M300 120 q15 -15 30 0 q15 -15 30 0"/>
+    <path d="M380 90 q10 -10 20 0 q10 -10 20 0"/>
+    <path d="M820 140 q12 -12 24 0 q12 -12 24 0"/>
+  </g>
+  <!-- clouds -->
+  <g fill="#ffffff" opacity="0.75">
+    <ellipse cx="200" cy="200" rx="90" ry="22"/><ellipse cx="240" cy="185" rx="55" ry="24"/>
+    <ellipse cx="640" cy="110" rx="80" ry="18"/><ellipse cx="670" cy="98" rx="45" ry="20"/>
+  </g>
+
+  <!-- far mountains -->
+  <path d="M0 420 L180 250 L320 360 L520 170 L700 340 L900 200 L1080 330 L1250 230 L1400 330 L1400 620 L0 620 Z" fill="url(#m1)"/>
+  <!-- snow caps -->
+  <path d="M520 170 L480 210 L505 205 L520 222 L540 203 L560 210 Z" fill="#fdf2ff"/>
+  <path d="M900 200 L865 235 L888 230 L902 246 L918 230 L938 236 Z" fill="#fdf2ff"/>
+  <!-- mid mountains -->
+  <path d="M0 500 L220 340 L420 470 L640 300 L860 450 L1060 320 L1260 440 L1400 380 L1400 620 L0 620 Z" fill="url(#m2)"/>
+  <!-- near hills -->
+  <path d="M0 560 Q250 450 520 530 T1050 520 T1400 500 L1400 620 L0 620 Z" fill="url(#m3)"/>
+
+  <!-- summit flag on mid peak -->
+  <line x1="640" y1="300" x2="640" y2="225" stroke="#2d3436" stroke-width="6"/>
+  <path d="M640 228 L712 248 L640 270 Z" fill="#ff3f81"/>
+  <text x="652" y="255" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#fff">GOAL</text>
+
+  <!-- winding path -->
+  <path id="trail" d="M90 610 C 220 560, 140 520, 300 500 S 470 470, 420 430 S 520 380, 600 340 S 630 310, 640 300"
+        fill="none" stroke="#fff3c4" stroke-width="26" stroke-linecap="round" opacity="0.9"/>
+  <path d="M90 610 C 220 560, 140 520, 300 500 S 470 470, 420 430 S 520 380, 600 340 S 630 310, 640 300"
+        fill="none" stroke="#f4a261" stroke-width="4" stroke-dasharray="2 22" stroke-linecap="round"/>
+
+  <!-- footprints -->
+  <g fill="#6d3b1f" opacity="0.85">
+    <ellipse cx="130" cy="598" rx="7" ry="11" transform="rotate(-30 130 598)"/>
+    <ellipse cx="175" cy="575" rx="7" ry="11" transform="rotate(-40 175 575)"/>
+    <ellipse cx="205" cy="548" rx="6" ry="10" transform="rotate(-10 205 548)"/>
+    <ellipse cx="250" cy="512" rx="6" ry="10" transform="rotate(-60 250 512)"/>
+    <ellipse cx="340" cy="495" rx="6" ry="9" transform="rotate(-80 340 495)"/>
+    <ellipse cx="410" cy="470" rx="5" ry="9" transform="rotate(10 410 470)"/>
+    <ellipse cx="440" cy="425" rx="5" ry="8" transform="rotate(40 440 425)"/>
+    <ellipse cx="510" cy="385" rx="5" ry="8" transform="rotate(60 510 385)"/>
+    <ellipse cx="575" cy="350" rx="4" ry="7" transform="rotate(50 575 350)"/>
+    <ellipse cx="615" cy="320" rx="4" ry="6" transform="rotate(40 615 320)"/>
+  </g>
+
+  <!-- milestone badges along the trail -->
+  <g font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif" font-size="30" text-anchor="middle">
+    <g transform="translate(120 540)"><circle r="30" fill="#ff006e"/><text y="11">❤️</text></g>
+    <g transform="translate(300 450)"><circle r="30" fill="#fb5607"/><text y="11">🏋️</text></g>
+    <g transform="translate(470 500)"><circle r="30" fill="#ffbe0b"/><text y="11">🥗</text></g>
+    <g transform="translate(380 380)"><circle r="30" fill="#8338ec"/><text y="11">🧘</text></g>
+    <g transform="translate(560 420)"><circle r="30" fill="#3a86ff"/><text y="11">🥾</text></g>
+    <g transform="translate(500 300)"><circle r="30" fill="#06d6a0"/><text y="11">👨‍👩‍👧</text></g>
+    <g transform="translate(720 360)"><circle r="30" fill="#ef476f"/><text y="11">📚</text></g>
+  </g>
+
+  <!-- walker figure -->
+  <g transform="translate(250 560)" stroke="#2d3436" stroke-width="6" stroke-linecap="round" fill="none">
+    <circle cx="0" cy="-70" r="12" fill="#ffd6a5" stroke="#2d3436" stroke-width="4"/>
+    <line x1="0" y1="-57" x2="4" y2="-22"/>
+    <line x1="4" y1="-22" x2="20" y2="0"/>
+    <line x1="4" y1="-22" x2="-12" y2="-2"/>
+    <line x1="1" y1="-48" x2="22" y2="-36"/>
+    <line x1="1" y1="-48" x2="-18" y2="-36"/>
+    <line x1="22" y1="-36" x2="30" y2="-60" stroke="#8d6e63"/>
+  </g>
+</svg>
